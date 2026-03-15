@@ -30,7 +30,7 @@ function providersToJs(providers) {
   const pairs = Object.entries(providers).map(([name, p]) => {
     const useIp = p.behavior === "ipcidr" || /_(ip|asn)$/.test(name);
     const anchor = useIp ? "ip" : "domain";
-    const key = /^[\w_]+$/.test(name) ? name : JSON.stringify(name);
+    const key = /^[a-zA-Z_][\w]*$/.test(name) ? name : JSON.stringify(name);
     return `    ${key}: { ...ruleAnchor.${anchor}, url: ${JSON.stringify(p.url)} }`;
   });
   return "{\n" + pairs.join(",\n") + "\n  }";

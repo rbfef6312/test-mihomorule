@@ -37,6 +37,14 @@ https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/configfull.
 - 执行时间：每天 02:00 UTC（北京时间 10:00）
 - 也可在 Actions 页手动触发「每日同步上游」
 
+### 若推送失败（权限不足）
+
+部分仓库在 **Settings → Actions → General** 里没有 “Workflow permissions” 选项时，可按下面用 PAT 推送：
+
+1. 在 GitHub 打开 **Settings → Developer settings → Personal access tokens**，生成一个 **classic** token，勾选 `repo`。
+2. 在本仓库 **Settings → Secrets and variables → Actions** 里，新建 secret，名称为 `GH_PAT`，值为刚才的 token。
+3. 工作流会优先使用 `GH_PAT` 推送；未设置时使用默认 `GITHUB_TOKEN`（若你这边默认有写权限则无需 PAT）。
+
 ## 本地同步
 
 ```bash
