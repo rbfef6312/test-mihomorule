@@ -1,0 +1,38 @@
+name: 每日同步上游
+
+on:
+  schedule:
+    - cron: "0 2 * * *"  # 每天 02:00 UTC（北京时间 10:00）
+  workflow_dispatch:  # 支持手动触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install deps
+        run: npm install
+
+      - name: Sync from upstream
+        run: npm run sync
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add configfull.js
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: sync from upstream [$(date +%Y-%m-%d)]"
+            git push
+          fi
